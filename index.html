@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a65e69">
+  <meta name="description" content="Lolly Sweet - اطلب أحلى الحلويات أونلاين">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lolly Sweet">
+  <title>Lolly Sweet | لولي سويت</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">🍰</div>
+    <div>
+      <h1>Lolly Sweet</h1>
+      <span>كل قطعة حكاية حلوة ♡</span>
+    </div>
+  </div>
+  <button class="cart-header" onclick="openCart()">
+    🛒 <span id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">WELCOME TO LOLLY SWEET</span>
+    <h2>خلي يومك<br>أحلى معانا ❤️</h2>
+    <p>أجمل الحلويات معمولة بحب مخصوص علشانك.</p>
+    <button class="hero-button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      اكتشف الحلويات 🍩
+    </button>
+  </div>
+  <div class="hero-decoration" aria-hidden="true">
+    <span class="hero-cake">🧁</span>
+    <span class="sparkle sparkle-one">✦</span>
+    <span class="sparkle sparkle-two">✦</span>
+  </div>
+</section>
+
+<div class="features reveal">
+  <div>🎂<span>طازة كل يوم</span></div>
+  <div>❤️<span>مصنوعة بحب</span></div>
+  <div>🚚<span>اطلب بسهولة</span></div>
+</div>
+
+<main>
+  <section class="sweet-story reveal">
+    <div class="story-card">
+      <span class="story-kicker">مذاق مختلف ✨</span>
+      <h2>حكاية حلوة في كل قطعة</h2>
+      <p>اختاري من الحلويات اللي معمولة لليوميات الخاصة، الاحتفالات، وكمان للمزاج الحلو اللي تستحقيه.</p>
+    </div>
+    <div class="story-stats">
+      <div><strong>طازة</strong><span>كل يوم</span></div>
+      <div><strong>لذيذة</strong><span>على ذوقك</span></div>
+      <div><strong>سهلة</strong><span>اطلب أونلاين</span></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-heading">
+      <div>
+        <span class="small-title">OUR MENU</span>
+        <h2>منيو الحلويات 🍓</h2>
+      </div>
+      <span class="count-label">Lolly Sweet</span>
+    </div>
+
+    <div class="categories">
+      <button class="category active" onclick="filterProducts('all',this)">الكل</button>
+      <button class="category" onclick="filterProducts('eclair',this)">إكلير</button>
+      <button class="category" onclick="filterProducts('cinnamon',this)">سينابون</button>
+      <button class="category" onclick="filterProducts('other',this)">حلويات أخرى</button>
+    </div>
+
+    <div class="products-grid" id="products"></div>
+  </section>
+
+  <section class="menu-picture">
+    <h2>منيو Lolly Sweet</h2>
+    <p>شوف المنيو واختار اللي بتحبه ❤️</p>
+    <img src="Menuo.jpeg" alt="منيو لولي سويت"
+         onerror="this.style.display='none'">
+  </section>
+
+  <section class="payment-section">
+    <div class="payment-icon">💗</div>
+    <h2>طرق الدفع</h2>
+    <p>اختار طريقة الدفع المناسبة ليك</p>
+    <div class="payment-card">
+      <span>📱</span>
+      <div>
+        <strong>Vodafone Cash</strong>
+        <p>01091066142</p>
+      </div>
+      <button onclick="copyNumber()">نسخ الرقم</button>
+    </div>
+    <div class="payment-card">
+      <span>💵</span>
+      <div>
+        <strong>الدفع عند الاستلام</strong>
+        <p>ادفع عند وصول الطلب</p>
+      </div>
+    </div>
+    <p class="payment-note">
+      عند اختيار فودافون كاش، حوّل المبلغ ثم أرسل صورة التحويل للمحل على واتساب.
+      تأكيد الطلب والدفع يتم بواسطة المحل.
+    </p>
+  </section>
+
+  <section class="contact-section">
+    <h2>مستنيين طلبك ❤️</h2>
+    <p>يسعدنا تواصلك معانا في أي وقت</p>
+    <a href="https://wa.me/201091066142" class="contact-btn">💬 واتساب المحل</a>
+    <a href="https://instagram.com/lollysweet50"
+       target="_blank" rel="noopener" class="instagram-btn">
+       📸 Instagram
+    </a>
+  </section>
+</main>
+
+<footer>
+  <h2>Lolly Sweet 🍰</h2>
+  <p>Made with love ❤️</p>
+  <small>© 2026 Lolly Sweet. All rights reserved.</small>
+</footer>
+
+<!-- نافذة السلة -->
+<div class="overlay" id="cartOverlay" onclick="closeCart(event)">
+  <div class="cart-modal" onclick="event.stopPropagation()">
+    <div class="modal-heading">
+      <h2>🛒 سلة مشترياتك</h2>
+      <button onclick="hideCart()">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <span>الإجمالي</span>
+      <strong id="cartTotal">0 جنيه</strong>
+    </div>
+
+    <button class="checkout-btn" onclick="showCheckout()">
+      إتمام الطلب
+    </button>
+  </div>
+</div>
+
+<!-- بيانات العميل -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="cart-modal checkout-modal">
+    <div class="modal-heading">
+      <h2>بيانات التوصيل</h2>
+      <button onclick="hideCheckout()">✕</button>
+    </div>
+
+    <form id="checkoutForm">
+      <label>الاسم بالكامل</label>
+      <input id="customerName" required placeholder="اكتب اسمك">
+
+      <label>رقم الموبايل</label>
+      <input id="customerPhone" required type="tel"
+             placeholder="01xxxxxxxxx">
+
+      <label>العنوان بالتفصيل</label>
+      <textarea id="customerAddress" required
+                placeholder="المحافظة - المنطقة - الشارع - رقم المنزل"></textarea>
+
+      <label>طريقة الدفع</label>
+      <select id="paymentMethod" required>
+        <option value="فودافون كاش">فودافون كاش</option>
+        <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+      </select>
+
+      <label>ملاحظات إضافية (اختياري)</label>
+      <textarea id="customerNotes" placeholder="أي تفاصيل إضافية..."></textarea>
+
+      <button class="checkout-btn" type="submit">
+        تأكيد وإرسال الطلب عبر واتساب 💚
+      </button>
+    </form>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="#">🏠<span>الرئيسية</span></a>
+  <a href="#products">🍩<span>المنتجات</span></a>
+  <button onclick="openCart()">🛒<span>السلة</span></button>
+  <a href="https://wa.me/201091066142">💬<span>تواصل</span></a>
+  <button id="installAppButton" hidden>⬇️<span>تثبيت</span></button>
+</nav>
+
+<script src="javascript.js"></script>
+</body>
+</html>
